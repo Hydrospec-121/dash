@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 5</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-container">
+        <div class="hud">
+            <div class="game-title">PROJECT 5</div>
+            <div id="score-display">ATTEMPT: <span id="att-count">1</span></div>
+        </div>
+
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="main-menu" class="ui-layer">
+            <h1 class="neon-text">PROJECT 5</h1>
+            <div class="menu-grid">
+                <button onclick="Game.startLevel(0)">PLAY LEVEL 1</button>
+                <button onclick="Game.showLevelSelect()">LEVELS</button>
+                <button onclick="Game.showEditor()">EDITOR</button>
+                <button onclick="Game.showCustomization()" class="btn-cyan">CUSTOMIZE</button>
+            </div>
+        </div>
+
+        <div id="customization-menu" class="ui-layer hidden">
+            <h2>GARAGE</h2>
+            <div class="preview-container">
+                <canvas id="previewCanvas" width="120" height="120"></canvas>
+            </div>
+            
+            <div class="settings-box">
+                <div class="setting-row">
+                    <label>CORE:</label>
+                    <input type="color" id="color-body" value="#00ffcc" onchange="Game.updatePreview()">
+                </div>
+                <div class="setting-row">
+                    <label>EDGE:</label>
+                    <input type="color" id="color-outline" value="#ffffff" onchange="Game.updatePreview()">
+                </div>
+                <div class="setting-row">
+                    <label>TRAIL:</label>
+                    <select id="trail-style" onchange="Game.updatePreview()">
+                        <option value="particles">DUST</option>
+                        <option value="line">NEON LINE</option>
+                        <option value="fire">FIRE</option>
+                    </select>
+                </div>
+            </div>
+            <button onclick="Game.saveCustomization()">SAVE & BACK</button>
+        </div>
+
+        <div id="level-select" class="ui-layer hidden">
+            <h2>SELECT LEVEL</h2>
+            <div id="level-list"></div>
+            <button onclick="Game.showMainMenu()">BACK</button>
+        </div>
+
+        <div id="editor-ui" class="ui-layer hidden overlay-ui">
+            <div class="editor-top">
+                <span style="color:yellow">EDITOR MODE</span>
+                <span id="editor-tool-name">TOOL: BLOCK</span>
+            </div>
+            <div class="editor-tools">
+                <button onclick="Editor.setTool(1)">BLK</button>
+                <button onclick="Editor.setTool(2)">SPK</button>
+                <button onclick="Editor.setTool(3)">PAD</button>
+                <button onclick="Editor.setTool(4)">ORB</button>
+                <div class="sep"></div>
+                <button onclick="Editor.setTool(5)">GRAV</button>
+                <button onclick="Editor.setTool(7)">SHIP</button>
+                <div class="sep"></div>
+                <button onclick="Editor.togglePlay()" class="btn-green">TEST</button>
+                <button onclick="Editor.exportLevel()">SAVE</button>
+                <button onclick="Game.showMainMenu()" class="btn-red">EXIT</button>
+            </div>
+        </div>
+
+        <div id="death-screen" class="ui-layer hidden">
+            <h1 style="color:#ff3333; text-shadow: 4px 4px 0 #500;">CRASHED</h1>
+            <button onclick="Game.restartLevel()">RETRY</button>
+            <button onclick="Game.showMainMenu()">MENU</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
